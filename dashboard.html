@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+    <div class="box">
+        <h2>Welcome, {{ user.username }} 🎉</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Member since:</strong> {{ user.created_at.strftime('%B %d, %Y') }}</p>
+        <a class="btn btn-secondary" href="{{ url_for('change_password') }}">Change Password</a>
+    </div>
+{% endblock %}

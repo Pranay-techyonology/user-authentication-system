@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+    <div class="box">
+        <h1>Welcome 👋</h1>
+        <p>This is a demo user authentication system built with Flask.</p>
+        <p>It includes registration, login, session management, account
+           lockout after failed attempts, and password change.</p>
+        {% if not session.get('user_id') %}
+        <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+        {% else %}
+        <a class="btn" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+        {% endif %}
+    </div>
+{% endblock %}
